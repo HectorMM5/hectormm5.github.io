@@ -12,7 +12,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.8fr);
   gap: 2rem;
-  padding: 4rem 0 7rem;
+  padding: 2rem;
+  margin-bottom: 250px;
 }
 
 .heroCopy h1 {
@@ -28,7 +29,11 @@
 .heroStack,
 .heroContact p,
 .heroContact a {
-  color: var(--muted);
+  color: rgba(244, 236, 221, 0.8);
+}
+
+.heroCopy h1 {
+  color: #f4ecdd;
 }
 
 .eyebrow,
@@ -66,7 +71,7 @@
 }
 
 .heroContact a:hover {
-  color: var(--accent);
+  color: #f4ecdd;
 }
 
 .heroPeaks {
@@ -84,7 +89,7 @@
 
   .heroGrid {
     grid-template-columns: 1fr;
-    padding: 3rem 0 11rem;
+    padding: 2.5rem 0 11rem;
   }
 
   .heroContact {

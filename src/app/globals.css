@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0d0e13;
-  --card: #0f1116;
-  --foreground: #ffffff;
-  --muted: #b7bec9;
-  --accent: #ba2d0b;
-  --border: rgba(255, 255, 255, 0.08);
+  --background: #f4ecdd;
+  --card: #3b2b24;
+  --foreground: #32241d;
+  --muted: #6d584c;
+  --accent: #9e7562;
+  --border: rgba(50, 36, 29, 0.12);
 }
 
 @theme inline {
