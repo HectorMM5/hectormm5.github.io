@@ -1,0 +1,51 @@
+.experienceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.cardList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.015));
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.card h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 2rem);
+}
+
+.card h4 {
+  margin: 0.6rem 0;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.experienceDivider {
+  min-height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+@media (max-width: 800px) {
+  .experienceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .experienceDivider {
+    width: 100%;
+    min-height: 5px;
+  }
+}

@@ -44,7 +44,9 @@ const projects: Project[] = [
   {
     name: "H.O.M.E System",
     about:
-      "Task-management app for small-medium size teams. Allows registration of tasks with multiple metrics; such as priority-level and workload rating. Tasks can be claimed by users or be automatically assigned.",
+      "A team task-management system built for smaller organizations, with structured task registration, workload tracking, and both manual and automatic task assignment.",
+    details:
+      "H.O.M.E System was built as a task-management application for teams that need a clearer overview of work distribution. It supports registering tasks with useful metrics such as priority and workload, and lets tasks either be claimed manually or assigned automatically. My work included database design, the implementation of an external database solution, and performance improvements through the use of an in-memory H2 database.",
     stack: "Java | MySQL | JavaFX | Maven",
     highlights: [
       "Massively increased performance by implementation of in-memory H2-database",
@@ -55,7 +57,9 @@ const projects: Project[] = [
   {
     name: "BlueSky-clone",
     about:
-      "Social media app (work in progress), using the BlueSky API to get content. Web interface built with React. Automatic fetching of new posts while keeping local storage usage low.",
+      "An ongoing social media project inspired by BlueSky, combining a React frontend with a Python backend to fetch and present live content with efficient local storage use.",
+    details:
+      "This project is a work-in-progress social media application inspired by BlueSky. It combines a TypeScript and React frontend with a Python backend built on FastAPI, and focuses on fetching and presenting content while keeping local storage usage under control. A major part of the work has been understanding and integrating with the BlueSky API directly from open-source code due to limited documentation.",
     stack:
       "React | Python | TypeScript | FastAPI | Docker | Docker Compose | HTML | CSS",
     highlights: [
@@ -67,7 +71,9 @@ const projects: Project[] = [
   {
     name: "Board-game",
     about:
-      "Desktop board-game app with the classic games Snakes & Ladders and a simple Ludo game. Made with custom graphics, animations and dynamic board generation.",
+      "A desktop board-game application featuring Snakes & Ladders and Ludo, with custom visuals, animated gameplay, and dynamically generated boards.",
+    details:
+      "Board-game is a desktop application built around classic board games, currently including Snakes & Ladders and a simple Ludo implementation. The project uses custom graphics, animation, and dynamic board generation to make the gameplay more engaging. It was also designed with reuse in mind through abstractions and patterns such as MVC, Observer, Factory, Singleton, and Facade, with persistent player statistics and extensive testing.",
     stack: "Java | JavaFX | JUnit | JSON | CSV | Maven",
     highlights: [
       "Abstract classes allow code reusability between games",
@@ -79,7 +85,9 @@ const projects: Project[] = [
   {
     name: "Kitchen helper",
     about:
-      "Cooking assistant app that allows registration of ingredients and recipes. Dynamically generates cooking suggestions based on the available items. Built with a CLI.",
+      "A command-line cooking assistant that tracks ingredients, stores recipes, and suggests what to make based on what is currently available.",
+    details:
+      "Kitchen helper is a CLI-based cooking assistant designed to make everyday planning easier. It lets users register ingredients and recipes, then generates suggestions based on what is currently available. The project was built with a strong focus on encapsulation, cohesion, and usability, while also handling practical details such as converting between different measurement units correctly.",
     stack: "Java | JUnit | Maven",
     highlights: [
       "Built around proper encapsulation, high cohesion and loose coupling",
@@ -91,7 +99,9 @@ const projects: Project[] = [
   {
     name: "Portfolio website",
     about:
-      "This site presents my work experience, education and projects. The original version was built with Vue 3 and Vite, and this version rewrites it in Next.js.",
+      "A personal portfolio site designed to present my background and projects clearly, rebuilt from an earlier Vue version into a simpler Next.js app.",
+    details:
+      "This portfolio site is built to present my experience, education, and personal projects in a clear and structured way. The current version is a rewrite of an earlier Vue 3 and Vite implementation, now rebuilt with Next.js and React. The project focuses on keeping the content data-driven, the layout easier to maintain, and the overall deployment flow simpler.",
     stack: "Next.js | React | TypeScript | Tailwind CSS",
     highlights: [
       "Rewrite of the original portfolio into a Next.js App Router project",

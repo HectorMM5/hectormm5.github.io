@@ -1,0 +1,22 @@
+.wipBanner {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  z-index: 30;
+  padding: 0.85rem 1.3rem;
+  border-radius: 0.8rem 0.8rem 0 0;
+  background: rgba(31, 41, 55, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 0;
+  font-size: 0.95rem;
+  text-align: center;
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 800px) {
+  .wipBanner {
+    width: min(92vw, 32rem);
+    font-size: 0.85rem;
+  }
+}

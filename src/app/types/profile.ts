@@ -13,7 +13,9 @@ export type Experience = {
 
 export type Project = {
   name: string;
+  imageUrl?: string;
   about: string
+  details: string
   stack: string
   highlights: string[]
 };

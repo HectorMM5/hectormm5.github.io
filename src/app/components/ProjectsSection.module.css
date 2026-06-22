@@ -1,0 +1,162 @@
+.projectsSection {
+  padding-bottom: 6rem;
+}
+
+.projectGrid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.projectCard {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1.15rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  min-height: 100%;
+}
+
+.projectCardButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+}
+
+.projectCardButton:hover .projectCardImage,
+.projectCardButton:hover .projectCardPlaceholder,
+.projectCardButton:focus-visible .projectCardImage,
+.projectCardButton:focus-visible .projectCardPlaceholder {
+  transform: scale(1.04);
+}
+
+.projectCardButton:focus-visible {
+  outline: 2px solid rgba(186, 45, 11, 0.9);
+  outline-offset: -2px;
+}
+
+.projectCardMedia {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--border);
+}
+
+.projectCardImage {
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.projectCardPlaceholder {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(135deg, rgba(186, 45, 11, 0.3), rgba(62, 85, 89, 0.45)),
+    #12151d;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: transform 180ms ease;
+}
+
+.projectCardBody {
+  padding: 1.5rem 1.6rem 1.65rem;
+}
+
+.projectCardTitle {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+}
+
+.projectCardStack {
+  margin-top: 0.45rem;
+}
+
+.projectCardCopy {
+  margin: 1rem 0 0;
+  color: var(--foreground);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.projectDialogBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgba(7, 8, 12, 0.76);
+  backdrop-filter: blur(14px);
+}
+
+.projectDialog {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: min(88vh, 900px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, rgba(18, 21, 29, 0.98), rgba(12, 14, 19, 0.98));
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.45);
+}
+
+.projectDialogClose {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--foreground);
+  background: rgba(13, 14, 19, 0.82);
+  cursor: pointer;
+}
+
+.projectDialogMediaShell .projectCardMedia {
+  border-bottom: 1px solid var(--border);
+}
+
+.projectDialogBody {
+  padding: 1.6rem;
+}
+
+.projectDialogLabel {
+  margin: 0 0 0.45rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.projectDialogTitle {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.projectDialogCopy {
+  margin: 1rem 0 0;
+  line-height: 1.75;
+  color: var(--foreground);
+}
+
+@media (max-width: 800px) {
+  .projectGrid {
+    grid-template-columns: 1fr;
+  }
+}

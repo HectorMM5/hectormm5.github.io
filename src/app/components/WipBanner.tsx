@@ -1,3 +1,5 @@
+import styles from "./WipBanner.module.css";
+
 export function WipBanner() {
-  return <div className="wip-banner">This website is a work in progress</div>;
+  return <div className={styles.wipBanner}>This website is a work in progress</div>;
 }
