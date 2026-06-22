@@ -1,4 +1,11 @@
-const jobs = [
+import { ExperienceSection } from "./components/ExperienceSection";
+import { Header } from "./components/Header";
+import { HeroSection } from "./components/HeroSection";
+import { ProjectsSection } from "./components/ProjectsSection";
+import { WipBanner } from "./components/WipBanner";
+import type { Education, Experience, Project } from "./types/profile";
+
+const jobs: Experience[] = [
   {
     company: "MAKE NTNU",
     role: "Developer",
@@ -20,7 +27,7 @@ const jobs = [
   },
 ];
 
-const studies = [
+const studies: Education[] = [
   {
     school: "NTNU",
     studyName: "Bachelor in Computer Science",
@@ -33,7 +40,7 @@ const studies = [
   },
 ];
 
-const projects = [
+const projects: Project[] = [
   {
     name: "H.O.M.E System",
     about:
@@ -94,116 +101,17 @@ const projects = [
   },
 ];
 
-function Peaks() {
-  return (
-    <svg
-      className="hero-peaks"
-      viewBox="0 0 960 540"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <rect x="0" y="0" width="960" height="540" fill="#BA2D0B" />
-      <path d="M0 422L96 410L192 442L288 426L384 439L480 444L576 406L672 433L768 447L864 430L960 433L960 541L864 541L768 541L672 541L576 541L480 541L384 541L288 541L192 541L96 541L0 541Z" fill="#3e5559" />
-      <path d="M0 430L96 456L192 468L288 463L384 449L480 467L576 432L672 465L768 452L864 436L960 453L960 541L864 541L768 541L672 541L576 541L480 541L384 541L288 541L192 541L96 541L0 541Z" fill="#324349" />
-      <path d="M0 487L96 452L192 460L288 477L384 460L480 456L576 474L672 484L768 466L864 452L960 474L960 541L864 541L768 541L672 541L576 541L480 541L384 541L288 541L192 541L96 541L0 541Z" fill="#273138" />
-      <path d="M0 497L96 489L192 504L288 474L384 483L480 488L576 481L672 504L768 496L864 487L960 494L960 541L864 541L768 541L672 541L576 541L480 541L384 541L288 541L192 541L96 541L0 541Z" fill="#0d0e13" />
-      <path d="M0 505L96 517L192 505L288 501L384 509L480 511L576 525L672 499L768 517L864 505L960 503L960 541L864 541L768 541L672 541L576 541L480 541L384 541L288 541L192 541L96 541L0 541Z" fill="#0d0e13" />
-    </svg>
-  );
-}
-
 export default function Home() {
   return (
     <main className="site-shell">
-      <header className="topbar">
-        <div className="topbar-inner">
-          <a href="#home" className="brand">
-            Morales
-          </a>
-
-          <nav className="topbar-nav" aria-label="Primary">
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-          </nav>
-        </div>
-      </header>
-
-      <section id="home" className="hero-section">
-        <Peaks />
-
-        <div className="hero-grid page-width">
-          <div className="hero-copy">
-            <p className="eyebrow">Computer Science @ NTNU</p>
-            <h1>Hector Mendana Morales</h1>
-            <div className="hero-rule" />
-            <p className="hero-role">Developer @ MAKE NTNU</p>
-            <p className="hero-stack">Java | Python | TypeScript | C#</p>
-          </div>
-
-          <div id="contact" className="hero-contact">
-            <p>hmmoralesdev@gmail.com</p>
-            <a href="https://github.com/HectorMM5" target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="experience" className="experience-grid page-width section-gap">
-        <div>
-          <h2 className="section-title">Professional Experience</h2>
-          <ul className="card-list">
-            {jobs.map((job) => (
-              <li key={job.company} className="card">
-                <h3>{job.company}</h3>
-                <h4>{job.role}</h4>
-                <p className="meta-text">{job.period}</p>
-                <ul className="bullet-list">
-                  {job.highlights.map((highlight) => (
-                    <li key={`${job.company}-${highlight}`}>{highlight}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="experience-divider" aria-hidden="true" />
-
-        <div>
-          <h2 className="section-title">Education</h2>
-          <ul className="card-list">
-            {studies.map((study) => (
-              <li key={study.school} className="card">
-                <h3>{study.school}</h3>
-                <h4>{study.studyName}</h4>
-                <p className="meta-text">{study.period}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="projects" className="page-width section-gap projects-section">
-        <h2 className="section-title">Projects</h2>
-        <ul className="card-list">
-          {projects.map((project) => (
-            <li key={project.name} className="card">
-              <h3>{project.name}</h3>
-              <h4>{project.about}</h4>
-              <p className="meta-text">{project.stack}</p>
-              <ul className="bullet-list">
-                {project.highlights.map((highlight) => (
-                  <li key={`${project.name}-${highlight}`}>{highlight}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <div className="wip-banner">This website is a work in progress</div>
+      <Header />
+      <HeroSection
+        email="hmmoralesdev@gmail.com"
+        githubUrl="https://github.com/HectorMM5"
+      />
+      <ExperienceSection jobs={jobs} studies={studies} />
+      <ProjectsSection projects={projects} />
+      <WipBanner />
     </main>
   );
 }
