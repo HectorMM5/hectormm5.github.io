@@ -1,3 +1,4 @@
+import { AboutSection } from "./components/AboutSection";
 import { ContactFooter } from "./components/ContactFooter";
 import { ExperienceSection } from "./components/ExperienceSection";
 import { Header } from "./components/Header";
@@ -8,6 +9,8 @@ import type { Education, Experience, Project } from "./types/profile";
 
 const email = "hmmoralesdev@gmail.com";
 const githubUrl = "https://github.com/HectorMM5";
+const biography =
+  "I am a Computer Engineering student at NTNU, with an interest for software and cybersecurity. I have worked with projects across the full stack, and have great experience with Java, Python and TypeScript.";
 
 const jobs: Experience[] = [
   {
@@ -158,6 +161,7 @@ export default function Home() {
     <main className="site-shell">
       <Header />
       <HeroSection email={email} githubUrl={githubUrl} />
+      <AboutSection biography={biography} />
       <ExperienceSection jobs={jobs} studies={studies} />
       <ProjectsSection projects={projects} />
       <ContactFooter email={email} githubUrl={githubUrl} />
