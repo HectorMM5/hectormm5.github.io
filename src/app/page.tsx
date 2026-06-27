@@ -1,9 +1,13 @@
+import { ContactFooter } from "./components/ContactFooter";
 import { ExperienceSection } from "./components/ExperienceSection";
 import { Header } from "./components/Header";
 import { HeroSection } from "./components/HeroSection";
 import { ProjectsSection } from "./components/ProjectsSection";
 import { WipBanner } from "./components/WipBanner";
 import type { Education, Experience, Project } from "./types/profile";
+
+const email = "hmmoralesdev@gmail.com";
+const githubUrl = "https://github.com/HectorMM5";
 
 const jobs: Experience[] = [
   {
@@ -69,6 +73,32 @@ const projects: Project[] = [
     ],
   },
   {
+    name: "Nettdetektivene",
+    about:
+      "A classroom mystery game platform for schools, where teachers manage classes and students progress through interactive activities and weekly mystery submissions.",
+    details:
+      "Nettdetektivene is a full-stack group project built for classroom use. It includes separate teacher and student flows, classroom management, authentication, world-based progression, weekly mystery prompts, media uploads, and seeded local test data. The stack combines a Nuxt frontend with a Spring Boot backend, Dockerized local infrastructure, and object storage through MinIO.",
+    stack: "Nuxt | Vue | TypeScript | Java | Spring Boot | MySQL | MinIO | Docker Compose",
+    highlights: [
+      "Built role-specific flows for teachers and students",
+      "Integrated classroom progression, weekly mystery prompts, and media handling",
+      "Runs locally as a complete multi-service stack with Docker Compose",
+    ],
+  },
+  {
+    name: "Internal Control System",
+    about:
+      "A multi-tenant internal control system for restaurants and bars, built as a semester project with authentication, testing, and CI/CD requirements.",
+    details:
+      "This project was developed for the IDATT2105 semester assignment at NTNU. The goal was to build a digital internal control system for hospitality businesses, with secure authentication and authorization, persistent data storage, testing, CI/CD, and attention to OWASP and accessibility requirements. The solution uses a Nuxt frontend and Spring Boot backend, and is designed to run as a containerized full stack.",
+    stack: "Nuxt | Vue | TypeScript | Java | Spring Boot | MySQL | JWT | Docker Compose",
+    highlights: [
+      "Built to satisfy security, testing, CI/CD, and accessibility requirements",
+      "Implements authenticated multi-tenant backend flows with JWT",
+      "Developed as a full-stack team project for restaurants and bars",
+    ],
+  },
+  {
     name: "Board-game",
     about:
       "A desktop board-game application featuring Snakes & Ladders and Ludo, with custom visuals, animated gameplay, and dynamically generated boards.",
@@ -83,17 +113,29 @@ const projects: Project[] = [
     ],
   },
   {
-    name: "Kitchen helper",
+    name: "Food Registry Application",
     about:
-      "A command-line cooking assistant that tracks ingredients, stores recipes, and suggests what to make based on what is currently available.",
+      "A command-line grocery and recipe manager that keeps track of fridge contents, recipes, expiry dates, and what meals can be made with the available ingredients.",
     details:
-      "Kitchen helper is a CLI-based cooking assistant designed to make everyday planning easier. It lets users register ingredients and recipes, then generates suggestions based on what is currently available. The project was built with a strong focus on encapsulation, cohesion, and usability, while also handling practical details such as converting between different measurement units correctly.",
+      "Food Registry Application is a Java CLI project built around grocery management and recipe planning. Users can register and manage groceries, inspect expired items, store recipes, and determine what can be cooked from the current inventory. The project emphasizes object-oriented design, modular structure, and solid test coverage as part of the NTNU IDATT1003 course.",
     stack: "Java | JUnit | Maven",
     highlights: [
-      "Built around proper encapsulation, high cohesion and loose coupling",
-      "Handles different metrics correctly, such as litres and millilitres",
-      "Designed for a user-friendly interactive flow",
-      "Built with high test coverage and destructive testing",
+      "Supports both grocery tracking and recipe management in one CLI flow",
+      "Can determine which recipes are possible from the current fridge contents",
+      "Built around modular object-oriented design with dedicated tests",
+    ],
+  },
+  {
+    name: "CRDT Library",
+    about:
+      "A collaborative editing proof of concept demonstrating state-based CRDTs across browser tabs over secure WebSockets.",
+    details:
+      "This networking project explores conflict-free replicated data types in practice. It includes a C++23 server using uWebSockets over TLS and a browser client that syncs a PN-counter, an RGA list, and an RGA text editor. The system is designed so local edits can still converge after reconnecting, making it a hands-on study of distributed state merging and synchronization.",
+    stack: "C++23 | uWebSockets | OpenSSL | CMake | JavaScript | HTML",
+    highlights: [
+      "Implements multiple CRDT structures, including PN-counter and RGA variants",
+      "Supports offline edits that converge again after reconnecting",
+      "Uses a TLS WebSocket server that also serves the client application",
     ],
   },
   {
@@ -115,12 +157,10 @@ export default function Home() {
   return (
     <main className="site-shell">
       <Header />
-      <HeroSection
-        email="hmmoralesdev@gmail.com"
-        githubUrl="https://github.com/HectorMM5"
-      />
+      <HeroSection email={email} githubUrl={githubUrl} />
       <ExperienceSection jobs={jobs} studies={studies} />
       <ProjectsSection projects={projects} />
+      <ContactFooter email={email} githubUrl={githubUrl} />
       <WipBanner />
     </main>
   );
