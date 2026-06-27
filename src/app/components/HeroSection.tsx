@@ -20,7 +20,7 @@ export function HeroSection({ email, githubUrl }: HeroSectionProps) {
           <p className={styles.heroStack}>Java | Python | TypeScript | C#</p>
         </div>
 
-        <div id="contact" className={styles.heroContact}>
+        <div className={styles.heroContact}>
           <p>{email}</p>
           <a href={githubUrl} target="_blank" rel="noreferrer">
             GitHub
